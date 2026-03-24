@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eef3f8;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.box {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.catbtn {
+    width: 48%;
+    margin-top: 10px;
+    background: #eee;
+    color: black;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.result {
+    margin-top: 15px;
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>💰 Expense Tracker</h2>
+
+<input type="number" id="amt" placeholder="Enter amount">
+
+<select id="cat">
+    <option>food</option>
+    <option>shopping</option>
+    <option>travel</option>
+    <option>custom</option>
+</select>
+
+<input type="text" id="custom" placeholder="Custom category">
+
+<button onclick="add()">Add Expense</button>
+
+<hr>
+
+<div class="row">
+<button class="catbtn" onclick="show('food')">Food</button>
+<button class="catbtn" onclick="show('shopping')">Shopping</button>
+</div>
+
+<div class="row">
+<button class="catbtn" onclick="show('travel')">Travel</button>
+<button class="catbtn" onclick="showAll()">All</button>
+</div>
+
+<div class="result" id="out">
+Click category to view expenses
+</div>
+
+</div>
+
+<script>
+let data = {};
+
+function add() {
+    let amt = Number(document.getElementById("amt").value);
+    let cat = document.getElementById("cat").value;
+    let custom = document.getElementById("custom").value.trim();
+
+    if (!amt) return;
+
+    if (cat === "custom" && custom !== "") {
+        cat = custom.toLowerCase();
+    }
+
+    if (!data[cat]) data[cat] = 0;
+    data[cat] += amt;
+
+    document.getElementById("amt").value = "";
+    document.getElementById("custom").value = "";
+}
+
+function show(cat) {
+    let total = data[cat] || 0;
+    document.getElementById("out").innerHTML =
+        "Total for <b>" + cat + "</b>: ₹" + total;
+}
+
+function showAll() {
+    let text = "";
+    let total = 0;
+
+    for (let c in data) {
+        text += c + " : ₹" + data[c] + "<br>";
+        total += data[c];
+    }
+
+    text += "<hr>Total: ₹" + total;
+    document.getElementById("out").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
